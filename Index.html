@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRON PULSE FITNESS | Luxury Strength & Transformation Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090a0f;
+      --bg-surface: #11131a;
+      --bg-card: rgba(20, 23, 33, 0.78);
+      --accent: #d9ff00;
+      --accent-glow: rgba(217, 255, 0, 0.25);
+      --accent-dark: #b8d900;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(217, 255, 0, 0.35);
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1ebe5d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    /* Ambient Glow Orbs */
+    .glow-orb {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 255, 0, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { top: -120px; right: -100px; }
+    .orb-2 { bottom: 10%; left: -150px; }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(9, 10, 15, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 0.95rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-mark {
+      width: 10px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 3px;
+      transform: skewX(-14deg);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2.2rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #090a0f;
+      padding: 0.65rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 20px var(--accent-glow);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(217, 255, 0, 0.38);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 8rem 6% 4.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+      background:
+        linear-gradient(105deg, rgba(9,10,15,0.94) 35%, rgba(9,10,15,0.68) 100%),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(217, 255, 0, 0.1);
+      color: var(--accent);
+      border: 1px solid var(--border-accent);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      margin-bottom: 1.3rem;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--whatsapp);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--whatsapp);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.9rem, 5.2vw, 4.9rem);
+      line-height: 1.03;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 530px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.9rem 1.7rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      backdrop-filter: blur(10px);
+      transition: 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-glass:hover {
+      border-color: var(--accent);
+      background: rgba(217, 255, 0, 0.08);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
+      max-width: 540px;
+    }
+
+    .stat h3 {
+      font-size: 2.1rem;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat p {
+      font-size: 0.82rem;
+      margin: 0.2rem 0 0;
+      color: var(--text-muted);
+    }
+
+    /* Booking Card */
+    .trial-card {
+      position: relative;
+      background: rgba(17, 19, 26, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2.2rem;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .trial-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.3rem;
+    }
+
+    .trial-card h3 {
+      font-size: 1.8rem;
+      line-height: 1.1;
+    }
+
+    .trial-card h3 span {
+      color: var(--accent);
+    }
+
+    .trial-card p {
+      font-size: 0.88rem;
+      margin-top: 0.35rem;
+      color: var(--text-muted);
+    }
+
+    .free-pill {
+      background: rgba(37, 211, 102, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.95rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      background: rgba(9, 10, 15, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color-scheme: dark;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 255, 0, 0.12);
+    }
+
+    .btn-whatsapp-submit {
+      width: 100%;
+      padding: 0.95rem 1.2rem;
+      background: linear-gradient(135deg, #25D366 0%, #16a34a 100%);
+      color: #041309;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
+    }
+
+    .booking-pass {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(37, 211, 102, 0.1);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      font-size: 0.86rem;
+    }
+
+    .booking-pass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #4ade80;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .booking-pass-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.7rem;
+      background: var(--whatsapp);
+      color: #041309;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Sections General */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 5.5rem 6%;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.7rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header h2 span {
+      color: var(--accent);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Programs Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-accent);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(217, 255, 0, 0.1);
+      border: 1px solid rgba(217, 255, 0, 0.25);
+      color: var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Interactive BMI Calculator */
+    .bmi-section {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bmi-container {
+      max-width: 940px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .bmi-result-box {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-accent);
+      padding: 2.2rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: inset 0 0 40px rgba(217, 255, 0, 0.04);
+    }
+
+    .bmi-score {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.8rem;
+      color: var(--accent);
+      line-height: 1;
+      margin: 0.5rem 0;
+    }
+
+    .btn-accent {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--accent);
+      color: #090a0f;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Pricing Plans */
+    .pricing-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pricing-card.popular {
+      border: 1.5px solid var(--accent);
+      background: linear-gradient(180deg, rgba(217, 255, 0, 0.08) 0%, var(--bg-card) 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      right: 22px;
+      background: var(--accent);
+      color: #090a0f;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.28rem 0.85rem;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.9rem;
+      margin: 0.9rem 0;
+    }
+
+    .price span {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .features-list {
+      list-style: none;
+      margin: 1.4rem 0 2rem;
+    }
+
+    .features-list li {
+      padding: 0.55rem 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .features-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .btn-plan {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 0.9rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .btn-plan:hover, .pricing-card.popular .btn-plan {
+      background: var(--accent);
+      color: #090a0f;
+    }
+
+    /* Footer */
+    footer {
+      background: #06070a;
+      padding: 4.5rem 6% 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================
+       SLEEK INTERACTIVE WHATSAPP & CONCIERGE CHAT WIDGET
+       ========================================================= */
+    .chat-launcher {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, #25D366 0%, #16a34a 100%);
+      color: #041309;
+      border: none;
+      padding: 0.85rem 1.35rem;
+      border-radius: 50px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+      z-index: 1100;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .chat-launcher:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 36px rgba(37, 211, 102, 0.55);
+    }
+
+    .chat-badge {
+      background: #090a0f;
+      color: #4ade80;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+
+    .chat-drawer {
+      position: fixed;
+      bottom: 88px;
+      right: 24px;
+      width: 360px;
+      max-width: calc(100vw - 32px);
+      background: #11141c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      z-index: 1100;
+      display: none;
+      flex-direction: column;
+      animation: slideUp 0.25s ease-out;
+    }
+
+    .chat-drawer.open {
+      display: flex;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+    }
+
+    .chat-agent {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .agent-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #090a0f;
+      color: var(--accent);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #4ade80;
+      position: relative;
+    }
+
+    .agent-online {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 10px;
+      height: 10px;
+      background: #25D366;
+      border: 2px solid #075e54;
+      border-radius: 50%;
+    }
+
+    .chat-close {
+      background: rgba(0, 0, 0, 0.25);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .chat-body {
+      padding: 1.1rem;
+      background: radial-gradient(circle at top right, rgba(37, 211, 102, 0.06), transparent 60%), #0b0d13;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .msg-bubble {
+      background: #1a1f2c;
+      color: #e2e8f0;
+      padding: 0.75rem 0.95rem;
+      border-radius: 14px 14px 14px 4px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      max-width: 88%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .msg-bubble.user {
+      align-self: flex-end;
+      background: #054640;
+      color: #ecfdf5;
+      border-radius: 14px 14px 4px 14px;
+      border-color: rgba(37, 211, 102, 0.3);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 0.2rem;
+    }
+
+    .chip {
+      background: rgba(217, 255, 0, 0.08);
+      border: 1px solid rgba(217, 255, 0, 0.3);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.38rem 0.7rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip:hover {
+      background: var(--accent);
+      color: #090a0f;
+    }
+
+    .chat-footer {
+      padding: 0.8rem;
+      background: #11141c;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      background: #090a0f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      color: #fff;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    .chat-input-row input:focus {
+      outline: none;
+      border-color: var(--whatsapp);
+    }
+
+    .chat-send-btn {
+      background: var(--whatsapp);
+      color: #041309;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0 1rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .chat-send-btn:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .chat-phone-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .hero, .bmi-container, .form-row {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo brand-font">
+      <div class="logo-mark"></div>
+      IRON <span>PULSE</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#bmi">BMI Check</a></li>
+        <li><a href="#pricing">Memberships</a></li>
+        <li><a href="#contact">Location</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" onclick="toggleChat(true)" class="btn-glass" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
+        💬 Live Chat
+      </button>
+      <a href="#pricing" class="nav-cta">JOIN NOW</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <span class="badge"><span class="live-dot"></span> HYDERABAD'S PREMIER TRAINING STUDIO</span>
+      <h1>FORGE YOUR <span>STRONGEST</span> SELF.</h1>
+      <p>Imported strength biomechanics, certified transformation coaches, metabolic conditioning zones, and personalized Indian diet blueprints.</p>
+      
+      <div class="hero-buttons">
+        <a href="#pricing" class="nav-cta" style="padding: 0.95rem 1.85rem; font-size: 0.95rem;">EXPLORE MEMBERSHIPS</a>
+        <button type="button" onclick="toggleChat(true)" class="btn-glass">
+          <span>💬</span> Chat with Head Coach
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <h3>12,000+</h3>
+          <p>Sq. Ft. Training Arena</p>
+        </div>
+        <div class="stat">
+          <h3>15+</h3>
+          <p>Certified Coaches</p>
+        </div>
+        <div class="stat">
+          <h3>5AM–11PM</h3>
+          <p>Open All 7 Days</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instant WhatsApp Trial Booking Card -->
+    <div class="trial-card">
+      <div class="trial-card-top">
+        <div>
+          <h3>BOOK YOUR <span>3-DAY TRIAL</span></h3>
+          <p>Instant slot confirmation & body-scan pass via WhatsApp.</p>
+        </div>
+        <span class="free-pill">₹0 • FREE PASS</span>
+      </div>
+
+      <form id="trialForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="leadName" placeholder="e.g. Karthik Reddy" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Mobile / WhatsApp</label>
+            <input type="tel" id="leadPhone" placeholder="e.g. 9876543210" required />
+          </div>
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" id="leadDate" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Batch</label>
+            <select id="leadSlot">
+              <option value="Morning (5 AM – 10 AM)">Morning (5 AM – 10 AM)</option>
+              <option value="Ladies Special (11 AM – 1 PM)">Ladies Special (11 AM – 1 PM)</option>
+              <option value="Evening (4 PM – 8 PM)">Evening (4 PM – 8 PM)</option>
+              <option value="Night Owl (8 PM – 11 PM)">Night Owl (8 PM – 11 PM)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Primary Goal</label>
+            <select id="leadGoal">
+              <option value="Fat Loss & Conditioning">Fat Loss & Conditioning</option>
+              <option value="Muscle Gain & Hypertrophy">Muscle Gain & Hypertrophy</option>
+              <option value="Strength & Stamina">Strength & Stamina</option>
+              <option value="1-on-1 Personal Coaching">1-on-1 Personal Coaching</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-whatsapp-submit">
+          <span></span> BOOK FREE TRIAL PASS
+        </button>
+
+        <!-- Confirmed Pass Box with Direct Clickable Link -->
+        <div id="bookingPass" class="booking-pass"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs">
+    <div class="section-header">
+      <h2>ELITE <span>TRAINING ZONES</span></h2>
+      <p>Engineered for rapid fat loss, lean muscle hypertrophy, and athletic longevity.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">🏋️</div>
+        <h3>Strength & Hypertrophy</h3>
+        <p>Olympic lifting platforms, calibrated plates, and plate-loaded machines built for progressive overload.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔥</div>
+        <h3>HIIT & Metabolic Turf</h3>
+        <p>40-meter sprint turf with prowler sleds, kettlebells, Assault bikes, and high-burn group conditioning.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🥗</div>
+        <h3>12-Week Transformation</h3>
+        <p>Weekly InBody scans, macro-balanced Indian meal plans, and dedicated coach accountability.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧘</div>
+        <h3>Zumba, Yoga & Mobility</h3>
+        <p>Sound-insulated group studio with energetic morning/evening sessions and exclusive ladies timings.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>1-on-1 Personal Coaching</h3>
+        <p>Private coaching tailored around your posture, injury history, schedule, and performance targets.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚿</div>
+        <h3>Steam, Lockers & Shake Bar</h3>
+        <p>Hotel-grade shower suites, eucalyptus steam room, digital lockers, and fresh whey protein shakes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive BMI Calculator -->
+  <section id="bmi" class="bmi-section">
+    <div class="bmi-container">
+      <div>
+        <span class="badge">INSTANT BODY METRIC</span>
+        <h2 style="font-size: 2.4rem; margin-bottom: 0.6rem;">CHECK YOUR <span>BMI SCORE</span></h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Calculate your baseline Body Mass Index and get an instant training track recommendation.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label>Height (cm)</label>
+            <input type="number" id="heightInput" placeholder="175" />
+          </div>
+          <div class="form-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="weightInput" placeholder="72" />
+          </div>
+        </div>
+        <button type="button" onclick="calculateBMI()" class="btn-accent">CALCULATE BMI NOW</button>
+      </div>
+      <div class="bmi-result-box">
+        <p style="color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1px;">YOUR ESTIMATED BMI</p>
+        <div class="bmi-score" id="bmiValue">--.-</div>
+        <h4 id="bmiCategory" style="color: #fff; margin-bottom: 0.5rem;">Enter details to calculate</h4>
+        <p id="bmiAdvice" style="color: var(--text-muted); font-size: 0.85rem;">Visit us for a complimentary full-body muscle & visceral fat scan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership Pricing -->
+  <section id="pricing">
+    <div class="section-header">
+      <h2>MEMBERSHIP <span>PLANS</span></h2>
+      <p>Zero hidden joining fees. Instant activation via WhatsApp or at the front desk.</p>
+    </div>
+    <div class="grid-3">
+      <!-- Monthly -->
+      <div class="card pricing-card">
+        <div>
+          <h3>STARTER MONTHLY</h3>
+          <div class="price">₹2,499 <span>/ month</span></div>
+          <ul class="features-list">
+            <li>Full Strength & Cardio Floor Access</li>
+            <li>1 Complimentary Fitness Assessment</li>
+            <li>Floor Trainer Guidance</li>
+            <li>Locker & Shower Access</li>
+          </ul>
+        </div>
+        <a id="planMonthlyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-plan">
+          💬 SELECT ON WHATSAPP
+        </a>
+      </div>
+
+      <!-- Annual -->
+      <div class="card pricing-card popular">
+        <span class="popular-tag">MOST POPULAR • SAVE 45%</span>
+        <div>
+          <h3>ANNUAL TRANSFORMATION</h3>
+          <div class="price">₹13,999 <span>/ year</span></div>
+          <ul class="features-list">
+            <li>Unlimited Gym, Turf & Group Classes</li>
+            <li>4 Personal Training Sessions Free</li>
+            <li>Custom Indian Diet & Nutrition Plan</li>
+            <li>Monthly InBody Composition Scan</li>
+            <li>30-Day Travel Freeze Option</li>
+          </ul>
+        </div>
+        <a id="planAnnualLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-plan">
+          💬 CLAIM ANNUAL OFFER
+        </a>
+      </div>
+
+      <!-- Quarterly -->
+      <div class="card pricing-card">
+        <div>
+          <h3>QUARTERLY PRO</h3>
+          <div class="price">₹5,999 <span>/ 3 months</span></div>
+          <ul class="features-list">
+            <li>Full Strength & Cardio Floor Access</li>
+            <li>Group HIIT & Zumba Classes</li>
+            <li>1 Personal Training Session Free</li>
+            <li>Basic Diet Consultation</li>
+          </ul>
+        </div>
+        <a id="planQuarterlyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-plan">
+          💬 SELECT ON WHATSAPP
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo brand-font">
+          <div class="logo-mark"></div>
+          IRON <span>PULSE</span>
+        </a>
+        <p style="color: var(--text-muted); margin-top: 0.8rem; font-size: 0.9rem;">
+          Hyderabad's premier strength, conditioning, and body transformation club.
+        </p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 0.8rem;">CLUB TIMINGS</h4>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Mon – Sat: 5:00 AM – 11:00 PM</p>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Sunday: 6:00 AM – 2:00 PM</p>
+        <p style="color: var(--accent); font-size: 0.85rem; margin-top: 0.4rem;">*Ladies Special Batch: 11:00 AM – 1:00 PM</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 0.8rem;">DIRECT CONTACT</h4>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">2nd Floor, Metro Pillar 142, Main Road, Hyderabad</p>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.4rem;">
+          WhatsApp / Call: <a href="tel:+919014261698" style="color: var(--accent); text-decoration: none;">+91 90142 61698</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Iron Pulse Fitness. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE LIVE CONCIERGE & WHATSAPP WIDGET
+       ========================================================= -->
+  <button type="button" class="chat-launcher" onclick="toggleChat()">
+    <span>💬</span>
+    <span>Chat with Coach</span>
+    <span class="chat-badge">Online</span>
+  </button>
+
+  <div id="chatDrawer" class="chat-drawer">
+    <div class="chat-header">
+      <div class="chat-agent">
+        <div class="agent-avatar">
+          IP
+          <span class="agent-online"></span>
+        </div>
+        <div>
+          <div style="font-weight: 700; font-size: 0.92rem;">Iron Pulse Desk</div>
+          <div style="font-size: 0.74rem; opacity: 0.9;">Typically replies in 2 mins</div>
+        </div>
+      </div>
+      <button type="button" class="chat-close" onclick="toggleChat(false)">✕</button>
+    </div>
+
+    <div id="chatBody" class="chat-body">
+      <div class="msg-bubble">
+        👋 Hey! Welcome to <strong>Iron Pulse Fitness</strong>. Tap a quick question below or type your message to connect directly on WhatsApp:
+      </div>
+      <div class="quick-chips">
+        <button type="button" class="chip" onclick="selectQuickTopic('Hi! I want to book my Free 3-Day Trial.')">🎟️ Free Trial</button>
+        <button type="button" class="chip" onclick="selectQuickTopic('Hi! Can you share current membership fees & offers?')">💳 Membership Fees</button>
+        <button type="button" class="chip" onclick="selectQuickTopic('Hi! What are the gym timings and Ladies batch hours?')">⏰ Timings & Ladies Batch</button>
+        <button type="button" class="chip" onclick="selectQuickTopic('Hi! Can you share the exact Google Maps location?')">📍 Location</button>
+      </div>
+    </div>
+
+    <div class="chat-footer">
+      <div class="chat-input-row">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Type your message..."
+          oninput="updateChatSendLink()"
+        />
+        <a
+          id="chatSendBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="chat-send-btn"
+        >
+          WhatsApp ↗
+        </a>
+      </div>
+      <div class="chat-phone-note">
+        <span>Direct Line: +91 90142 61698</span>
+        <a href="tel:+919014261698" style="color: #4ade80; text-decoration: none;">📞 Call Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    const GYM_WHATSAPP_NUMBER = "919014261698";
+
+    // Uses universal api.whatsapp.com/send format for best compatibility across mobile & desktop browsers
+    function buildWhatsAppUrl(message) {
+      return `https://api.whatsapp.com/send?phone=${GYM_WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
+    }
+
+    // Set default date to today
+    const dateInput = document.getElementById('leadDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    // Wire up Membership Plan links directly as real <a> hrefs (never blocked by popup blockers)
+    document.getElementById('planMonthlyLink').href = buildWhatsAppUrl(
+      "Hi Iron Pulse Fitness! I'm interested in the *Starter Monthly Plan (₹2,499/month)*. Please share joining details."
+    );
+    document.getElementById('planAnnualLink').href = buildWhatsAppUrl(
+      "Hi Iron Pulse Fitness! I want to claim the *Annual Transformation Offer (₹13,999/year)*."
+    );
+    document.getElementById('planQuarterlyLink').href = buildWhatsAppUrl(
+      "Hi Iron Pulse Fitness! I'm interested in the *Quarterly Pro Plan (₹5,999/3 months)*."
+    );
+
+    // Chat Drawer Controls
+    const chatDrawer = document.getElementById('chatDrawer');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const chatBody = document.getElementById('chatBody');
+
+    function toggleChat(forceState) {
+      if (typeof forceState === 'boolean') {
+        chatDrawer.classList.toggle('open', forceState);
+      } else {
+        chatDrawer.classList.toggle('open');
+      }
+      updateChatSendLink();
+    }
+
+    function updateChatSendLink() {
+      const text = chatInput.value.trim() || "Hi Iron Pulse Fitness! I'd like to know more about memberships and free trials.";
+      chatSendBtn.href = buildWhatsAppUrl(text);
+    }
+
+    function selectQuickTopic(promptText) {
+      chatInput.value = promptText;
+      updateChatSendLink();
+
+      // Show user bubble & instant automated reply inside the widget
+      const userBubble = document.createElement('div');
+      userBubble.className = 'msg-bubble user';
+      userBubble.textContent = promptText;
+      chatBody.appendChild(userBubble);
+
+      const botReply = document.createElement('div');
+      botReply.className = 'msg-bubble';
+      botReply.innerHTML = `Got it! Click <strong>WhatsApp ↗</strong> below to send this directly to our desk (<strong>+91 90142 61698</strong>).`;
+      chatBody.appendChild(botReply);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // Initialize default chat link
+    updateChatSendLink();
+
+    // Free Trial Booking Form -> Generates Interactive Pass + Direct WhatsApp Link
+    document.getElementById('trialForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const date = document.getElementById('leadDate').value;
+      const slot = document.getElementById('leadSlot').value;
+      const goal = document.getElementById('leadGoal').value;
+
+      const message =
+        `NEW FREE 3-DAY TRIAL BOOKING\n\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Preferred Date: ${date}\n` +
+        `Batch: ${slot}\n` +
+        `Goal: ${goal}`;
+
+      const whatsappUrl = buildWhatsAppUrl(message);
+      const passBox = document.getElementById('bookingPass');
+
+      passBox.style.display = 'block';
+      passBox.innerHTML = `
+        <div class="booking-pass-header">
+          <span>✓ TRIAL PASS READY</span>
+          <span>#IP-${Math.floor(1000 + Math.random() * 9000)}</span>
+        </div>
+        <div style="color: #cbd5e1; font-size: 0.82rem;">
+          <strong>${name}</strong> • ${date} (${slot})
+        </div>
+        <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="booking-pass-link">
+          📲 SEND TO WHATSAPP (+91 90142 61698)
+        </a>
+      `;
+    });
+
+    // BMI Calculator Logic
+    function calculateBMI() {
+      const heightCm = parseFloat(document.getElementById('heightInput').value);
+      const weightKg = parseFloat(document.getElementById('weightInput').value);
+
+      if (!heightCm || !weightKg || heightCm <= 0 || weightKg <= 0) {
+        alert("Please enter valid height and weight.");
+        return;
+      }
+
+      const heightM = heightCm / 100;
+      const bmi = (weightKg / (heightM * heightM)).toFixed(1);
+      const valueEl = document.getElementById('bmiValue');
+      const catEl = document.getElementById('bmiCategory');
+      const advEl = document.getElementById('bmiAdvice');
+
+      valueEl.textContent = bmi;
+
+      if (bmi < 18.5) {
+        catEl.textContent = "Underweight";
+        catEl.style.color = "#38bdf8";
+        advEl.textContent = "Recommended Track: Calorie-surplus nutrition + Strength & Hypertrophy program.";
+      } else if (bmi >= 18.5 && bmi < 24.9) {
+        catEl.textContent = "Healthy Weight";
+        catEl.style.color = "#d9ff00";
+        advEl.textContent = "Recommended Track: Body Recomposition, Athletic Conditioning & Core Strength.";
+      } else if (bmi >= 25 && bmi < 29.9) {
+        catEl.textContent = "Overweight";
+        catEl.style.color = "#fb923c";
+        advEl.textContent = "Recommended Track: 12-Week Fat Loss + HIIT & Strength Hybrid.";
+      } else {
+        catEl.textContent = "High BMI Range";
+        catEl.style.color = "#f87171";
+        advEl.textContent = "Recommended Track: Low-impact Metabolic Conditioning + Personal Coach Supervision.";
+      }
+    }
+  </script>
+</body>
+</html>
